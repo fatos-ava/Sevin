@@ -25,7 +25,6 @@ function sparkles(color,n,seed){for(let i=0;i<n;i++){const x=rnd(seed+i)*1000+30
 function ribbon(y,rot,bg,fg,text,speed){const b=el(`left:-200px;top:${y}px;width:1480px;height:74px;background:${bg};color:${fg};transform:rotate(${rot}deg);overflow:hidden;font-weight:800;font-size:34px;line-height:74px`);
  const m=el('left:0;top:0',(text+' ✦ ').repeat(8),'a',b);on(t=>m.style.transform=`translateX(${speed>0?-t*speed:-900-t*speed}px)`)}
 function header(i,dark){const l=document.createElement('img');l.src=`../assets/logo-${dark?'light':'dark'}.svg`;l.className='a';l.style.cssText='left:64px;top:74px;height:54px';root.appendChild(l);
- el(`right:64px;top:70px;font-size:28px;line-height:44px`,'2026 ÖZETİ','pill');
  for(let k=0;k<N;k++){const w=(952-(N-1)*10)/N;const b=el(`left:${64+k*(w+10)}px;top:36px;width:${w}px;height:10px;border-radius:5px;overflow:hidden;background:${dark?'#ffffff40':'#26120D30'}`);
   const f=el(`left:0;top:0;height:10px;background:${dark?'#fff':INK};width:${k<i?w:0}px`,'','a',b);if(k==i)on(t=>f.style.width=w*p(t,.7,DUR)+'px')}}
 function headline(lines,size,top,at){const h=el(`top:${top}px;font-size:${size}px;font-weight:800;line-height:1.16;letter-spacing:-2px`,'','a c');
@@ -48,7 +47,7 @@ const slides=[
   on(t=>tf(s,{s:.55+.45*back(p(t,i*.08,.8)),r:t*(i%2?14:-14)}))});
  '2026'.split('').forEach((d,i)=>{const e=el(`left:${140+i*202}px;top:370px;width:200px;text-align:center;font-size:290px;font-weight:900;line-height:1.1;color:${INK};-webkit-text-stroke:14px #fff;paint-order:stroke fill`,d);
   on(t=>tf(e,{y:-46*Math.max(0,Math.sin((t-i*.14)*3.4))*p(t,.6,.4),s:.8+.2*back(p(t,i*.07,.5)),r:Math.sin(t*2+i)*4}))});
- const a=el(`left:300px;top:322px;font-size:46px;background:${LIME}`,'WRAPPED','pill');on(t=>tf(a,{r:-7+Math.sin(t*3)*3,s:.8+.2*back(p(t,.3,.5))}));
+ const a=el(`left:0;right:0;margin:auto;width:max-content;top:322px;font-size:46px;background:${LIME}`,'GÜLE GÜLE 👋','pill');on(t=>tf(a,{r:-7+Math.sin(t*3)*3,s:.8+.2*back(p(t,.3,.5))}));
  ['’da geride','bıraktıklarımız'].forEach((s,i)=>{const e=el(`top:${960+i*108}px;font-size:${i?100:96}px;font-weight:900;line-height:1.1;letter-spacing:-2px;color:${i?CORAL:'#fff'}`,i?s:'2026’da geride','a c');on(t=>tf(e,{y:(1-out(p(t,.1+i*.15,.6)))*60,o:.35+.65*p(t,i*.15,.4)}))});
  const k=el(`right:64px;top:1224px;font-size:34px;line-height:52px`,'kaydır →','pill');on(t=>tf(k,{x:Math.abs(Math.sin(t*3.5))*-22}))},
 
